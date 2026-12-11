@@ -8,6 +8,7 @@
     :root {
       --navy: #24468d;
       --navy-dark: #19366f;
+      --gold: #b89b53;
       --ink: #202124;
       --muted: #5f6368;
       --line: #dadce0;
@@ -15,10 +16,15 @@
       --page: #f1f3f4;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
     body {
       margin: 0;
       color: var(--ink);
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: Arial, Helvetica, "Noto Sans Bengali", Kalpurush, SolaimanLipi, sans-serif;
       background: var(--page);
     }
     .site-header {
@@ -26,7 +32,7 @@
       padding: 0 22px;
       color: var(--navy);
       background: #fff;
-      border-bottom: 4px solid #b89b53;
+      border-bottom: 4px solid var(--gold);
       box-shadow: 0 2px 10px rgba(29, 48, 79, .08);
     }
     .site-header::before {
@@ -63,14 +69,14 @@
     .brand-copy { min-width: 0; }
     .brand-title-bn {
       margin: 0 0 3px;
-      color: #19366f;
+      color: var(--navy-dark);
       font-size: clamp(19px, 2.2vw, 26px);
       line-height: 1.35;
       font-weight: 700;
     }
     .brand-title-en {
       margin: 0;
-      color: #19366f;
+      color: var(--navy-dark);
       font-size: clamp(19px, 2.1vw, 27px);
       line-height: 1.3;
       font-weight: 700;
@@ -136,7 +142,7 @@
     }
     .home-heading h2 {
       margin: 0;
-      color: #19366f;
+      color: var(--navy-dark);
       font-size: 20px;
       font-weight: 700;
     }
@@ -168,30 +174,31 @@
       padding: 13px 18px;
       background: var(--navy);
       color: white;
+      font: inherit;
       font-size: 15px;
       cursor: pointer;
       transition: background .15s ease, transform .15s ease;
     }
     button:hover { background: var(--navy-dark); }
     button:active { transform: translateY(1px); }
-    button:focus-visible, input:focus-visible, select:focus-visible {
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
       outline: 3px solid #95b8ff;
       outline-offset: 2px;
     }
     .exam-card .go { width: 100%; min-height: 58px; font-weight: 600; }
-    .exam-card .inactive {
+    .exam-card .inactive,
+    .exam-card .inactive:hover {
       background: #315694;
       cursor: not-allowed;
       opacity: .78;
+      transform: none;
     }
-    .exam-card .inactive:hover { background: #315694; }
     .home-intro {
       max-width: 760px;
       margin: 0 0 22px;
-      color: #5f6368;
+      color: var(--muted);
       font-size: 15px;
       line-height: 1.55;
-      text-align: left;
     }
     .contact-line {
       margin: 26px 0 0;
@@ -202,8 +209,8 @@
       text-align: center;
       line-height: 1.7;
     }
+    .contact-line a { color: inherit; }
     .search-panel {
-      margin-top: 0;
       padding: 24px;
       border: 2px solid var(--navy);
       border-radius: 0;
@@ -211,10 +218,16 @@
       box-shadow: 0 5px 20px rgba(20, 30, 50, .12);
     }
     .search-panel h2 {
-      margin: 4px 0 26px;
+      margin: 4px 0 6px;
       text-align: center;
       color: var(--navy);
       font-size: 25px;
+    }
+    .search-sub {
+      margin: 0 0 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
     }
     .field { margin-bottom: 19px; }
     label { display: block; margin-bottom: 8px; font-weight: 700; font-size: 16px; }
@@ -230,7 +243,17 @@
       font: inherit;
       font-size: 18px;
     }
+    select[aria-invalid="true"], input[aria-invalid="true"] { border-color: #c5521f; }
     .search-button { width: 100%; min-height: 60px; font-size: 20px; }
+    .link-button {
+      margin-top: 14px;
+      padding: 8px 2px;
+      background: none;
+      color: var(--navy);
+      font-size: 14px;
+      text-decoration: underline;
+    }
+    .link-button:hover { background: none; color: var(--navy-dark); }
     .status {
       display: none;
       margin-top: 15px;
@@ -242,7 +265,7 @@
       font-size: 14px;
     }
     .status.show { display: block; }
-    .empty-state { margin: 82px 0 50px; text-align: center; color: #262626; font-size: 16px; }
+    .empty-state { margin: 62px 0 40px; text-align: center; color: #262626; font-size: 16px; }
     .result-wrap { display: none; margin-top: 24px; }
     .result-wrap.show { display: block; }
     .result-topline {
@@ -282,6 +305,7 @@
     .transcript > * { position: relative; z-index: 1; }
     .transcript-heading { text-align: center; margin-bottom: 28px; }
     .transcript-heading h2 { margin: 0 0 8px; font-size: 18px; }
+    .transcript-heading h2:focus { outline: none; }
     .transcript-heading p { margin: 3px 0; font-size: 13px; }
     .doc-label {
       display: inline-block;
@@ -307,6 +331,7 @@
     th, td { border: 1px solid #262626; padding: 10px 7px; text-align: center; white-space: nowrap; }
     th { background: #e9e9e9; font-weight: 700; }
     td:first-child, th:first-child { text-align: left; padding-left: 12px; }
+    .fail { color: #b3261e; font-weight: 700; }
     .transcript-foot {
       display: flex;
       justify-content: space-between;
@@ -318,14 +343,16 @@
       color: #4f5662;
       font-size: 11px;
     }
-    .back-button { margin-top: 16px; background: #596579; }
+    .result-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    .back-button { background: #596579; }
+    .back-button:hover { background: #475266; }
     .hidden { display: none !important; }
     footer { padding: 0 16px 30px; text-align: center; color: #7b8492; font-size: 12px; }
     @media (max-width: 760px) {
       .exam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .home-panel { padding: 24px 18px; }
       .search-panel { padding: 17px; }
-      .empty-state { margin: 58px 0 34px; }
+      .empty-state { margin: 48px 0 30px; }
     }
     @media (max-width: 520px) {
       .exam-grid { grid-template-columns: 1fr; }
@@ -337,13 +364,15 @@
       .home-intro { margin-bottom: 20px; }
       .student-info { grid-template-columns: minmax(110px, 135px) 10px 1fr; font-size: 12px; }
       .transcript { padding: 25px 14px; }
+      .result-actions button { width: 100%; }
     }
     @media print {
       body { background: white; }
-      .site-header, #homePanel, #searchPanel, .result-topline, .back-button, footer { display: none !important; }
+      .site-header, #homePanel, #searchPanel, .result-topline, .result-actions, footer { display: none !important; }
       main { width: 100%; margin: 0; }
       .result-wrap { display: block !important; margin: 0; }
       .transcript { border: 0; }
+      th { background: #e9e9e9 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
   </style>
 </head>
@@ -370,26 +399,27 @@
   </header>
 
   <main>
-    <section class="panel home-panel" id="homePanel">
+    <section class="panel home-panel" id="homePanel" aria-labelledby="homeTitle">
       <div class="home-heading">
-        <h2>Examination Results</h2>
+        <h2 id="homeTitle">Examination Results</h2>
         <span>ACADEMIC INFORMATION</span>
       </div>
       <p class="home-intro">Select an examination below to view available results.</p>
       <div class="exam-grid">
-        <article class="exam-card"><button class="go inactive" type="button" disabled aria-disabled="true" tabindex="-1">Half-Yearly Exam</button></article>
-        <article class="exam-card"><button class="go inactive" type="button" disabled aria-disabled="true" tabindex="-1">Yearly Exam</button></article>
+        <article class="exam-card"><button class="go inactive" type="button" disabled aria-disabled="true">Half-Yearly Exam</button></article>
+        <article class="exam-card"><button class="go inactive" type="button" disabled aria-disabled="true">Yearly Exam</button></article>
         <article class="exam-card"><button class="go" id="pretestButton" type="button">Pre-Test Exam</button></article>
-        <article class="exam-card"><button class="go inactive" type="button" disabled aria-disabled="true" tabindex="-1">Test</button></article>
-        <article class="exam-card"><button class="go inactive" type="button" disabled aria-disabled="true" tabindex="-1">Degree 1st Year Exam</button></article>
-        <article class="exam-card"><button class="go inactive" type="button" disabled aria-disabled="true" tabindex="-1">Degree 2nd Year Exam</button></article>
-        <article class="exam-card"><button class="go inactive" type="button" disabled aria-disabled="true" tabindex="-1">Degree 3rd Year Exam</button></article>
+        <article class="exam-card"><button class="go inactive" type="button" disabled aria-disabled="true">Test</button></article>
+        <article class="exam-card"><button class="go inactive" type="button" disabled aria-disabled="true">Degree 1st Year Exam</button></article>
+        <article class="exam-card"><button class="go inactive" type="button" disabled aria-disabled="true">Degree 2nd Year Exam</button></article>
+        <article class="exam-card"><button class="go inactive" type="button" disabled aria-disabled="true">Degree 3rd Year Exam</button></article>
       </div>
-      <p class="contact-line">Contact: Mob-01309110496 · Email-gdgckishoreganj@gmail.com</p>
+      <p class="contact-line">Contact: Mob-01309110496 · Email-<a href="mailto:gdgckishoreganj@gmail.com">gdgckishoreganj@gmail.com</a></p>
     </section>
 
     <section class="panel search-panel hidden" id="searchPanel" aria-labelledby="searchTitle">
       <h2 id="searchTitle">Gurudayal Government College, Kishoreganj</h2>
+      <p class="search-sub">Pre-Test Exam 2026</p>
       <form id="resultForm" novalidate>
         <div class="field">
           <label for="group">Select Group/Class</label>
@@ -408,19 +438,20 @@
           <input id="roll" name="roll" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter Roll Number" maxlength="20">
         </div>
         <button class="search-button" type="submit">SEARCH RESULT</button>
-        <div class="status" id="statusMessage" role="status" aria-live="polite"></div>
+        <div class="status" id="statusMessage" role="alert"></div>
       </form>
       <p class="empty-state" id="emptyState">Enter Group and Roll Number to View Result</p>
+      <button class="link-button" id="homeButton" type="button">&larr; Back to examinations</button>
     </section>
 
     <section class="result-wrap" id="resultWrap" aria-live="polite">
       <div class="result-topline">
-        <span>PRE-TEST 2026 · SCIENCE-2526</span>
+        <span id="resultTag">PRE-TEST 2026</span>
         <span>TEST RECORD</span>
       </div>
       <article class="transcript">
         <div class="transcript-heading">
-          <h2>GURUDAYAL GOVERNMENT COLLEGE, KISHOREGANJ</h2>
+          <h2 id="transcriptTitle" tabindex="-1">GURUDAYAL GOVERNMENT COLLEGE, KISHOREGANJ</h2>
           <p>BANGLADESH</p>
           <div class="doc-label">TEST DATA</div>
         </div>
@@ -431,73 +462,118 @@
           <table aria-label="Subject marks">
             <thead>
               <tr>
-                <th>Subject</th><th>CT</th><th>Attendance</th><th>MCQ</th><th>CQ</th><th>Practical</th><th>Total</th><th>GP</th><th>Grade</th>
+                <th scope="col">Subject</th><th scope="col">CT</th><th scope="col">Attendance</th><th scope="col">MCQ</th><th scope="col">CQ</th><th scope="col">Practical</th><th scope="col">Total</th><th scope="col">GP</th><th scope="col">Grade</th>
               </tr>
             </thead>
             <tbody id="marksBody"></tbody>
           </table>
         </div>
         <div class="transcript-foot">
-          <span>Date of Printing: 12/11/2026</span>
+          <span>Date of Printing: <span id="printDate"></span></span>
           <span>TEST DATA</span>
         </div>
       </article>
-      <button class="back-button" id="backButton" type="button">BACK TO SEARCH</button>
+      <div class="result-actions">
+        <button class="back-button" id="backButton" type="button">BACK TO SEARCH</button>
+        <button id="printButton" type="button">PRINT RESULT</button>
+      </div>
     </section>
   </main>
   <footer>Gurudayal Government College, Kishoreganj</footer>
 
+  <noscript>
+    <p style="text-align:center;padding:16px">This portal needs JavaScript to show results.</p>
+  </noscript>
+
   <script>
     (() => {
-      const homePanel = document.getElementById('homePanel');
-      const searchPanel = document.getElementById('searchPanel');
-      const resultWrap = document.getElementById('resultWrap');
-      const pretestButton = document.getElementById('pretestButton');
-      const resultForm = document.getElementById('resultForm');
-      const groupInput = document.getElementById('group');
-      const rollInput = document.getElementById('roll');
-      const statusMessage = document.getElementById('statusMessage');
-      const emptyState = document.getElementById('emptyState');
-      const backButton = document.getElementById('backButton');
-      const studentInfo = document.getElementById('studentInfo');
-      const marksBody = document.getElementById('marksBody');
+      const $ = (id) => document.getElementById(id);
+      const homePanel = $('homePanel');
+      const searchPanel = $('searchPanel');
+      const resultWrap = $('resultWrap');
+      const groupInput = $('group');
+      const rollInput = $('roll');
+      const statusMessage = $('statusMessage');
+      const emptyState = $('emptyState');
+      const studentInfo = $('studentInfo');
+      const marksBody = $('marksBody');
+      const transcriptTitle = $('transcriptTitle');
 
-      // Synthetic records used only by this local interface test.
+      // Sample records for this local demo only.
+      // Per subject: [name, CT, Attendance, MCQ, CQ, Practical, Total]
+      // GP, grade, overall total and GPA are calculated below.
       const records = {
         '1202526010355': {
           name: 'NAHIAN BIN ZIA',
-          total: '342.75', gpa: '2.92', grade: 'C', comment: 'Passed',
           subjects: [
-            ['Bangla', '19', '0', '13', '51', '-', '64.90', '3.5', 'A-'],
-            ['English', '16', '0.25', '-', '68', '-', '64.25', '3.5', 'A-'],
-            ['Physics', '5.5', '0.42', '11', '18', '19', '40.92', '2', 'C'],
-            ['Chemistry', '9', '2.00', '15', '26', '22', '56.00', '3', 'B'],
-            ['Higher Math', '16', '0.50', '16', '34', '20', '67.50', '3.5', 'A-'],
-            ['Biology', '7', '0.18', '16', '19', '23', '49.18', '2', 'C']
+            ['Bangla', '19', '0', '13', '51', '-', 64.90],
+            ['English', '16', '0.25', '-', '68', '-', 64.25],
+            ['Physics', '5.5', '0.42', '11', '18', '19', 40.92],
+            ['Chemistry', '9', '2.00', '15', '26', '22', 56.00],
+            ['Higher Math', '16', '0.50', '16', '34', '20', 67.50],
+            ['Biology', '7', '0.18', '16', '19', '23', 49.18]
           ]
         },
         '1202526010354': {
           name: 'RAIYAN ANABIL RAHMAN',
-          total: '330.49', gpa: '2.67', grade: 'C', comment: 'Passed',
           subjects: [
-            ['Bangla', '18', '0', '12', '49', '-', '63.80', '3', 'B'],
-            ['English', '15', '0.24', '-', '65', '-', '61.24', '3', 'B'],
-            ['Physics', '5.5', '0.40', '11', '18', '19', '40.90', '2', 'C'],
-            ['Chemistry', '8', '1.90', '14', '24', '20', '52.90', '2.5', 'C'],
-            ['Higher Math', '15', '0.48', '15', '32', '19', '65.48', '3.5', 'A-'],
-            ['Biology', '7', '0.17', '15', '18', '22', '46.17', '2', 'C']
+            ['Bangla', '18', '0', '12', '49', '-', 63.80],
+            ['English', '15', '0.24', '-', '65', '-', 61.24],
+            ['Physics', '5.5', '0.40', '11', '18', '19', 40.90],
+            ['Chemistry', '8', '1.90', '14', '24', '20', 52.90],
+            ['Higher Math', '15', '0.48', '15', '32', '19', 65.48],
+            ['Biology', '7', '0.17', '15', '18', '22', 46.17]
           ]
         }
       };
-      const permittedGroup = 'Science-2526';
+      const PERMITTED_GROUP = 'Science-2526';
 
-      function showStatus(message) {
+      // Bangladesh GPA scale (subject total out of 100).
+      function subjectGrade(total) {
+        if (total >= 80) return { gp: 5, grade: 'A+' };
+        if (total >= 70) return { gp: 4, grade: 'A' };
+        if (total >= 60) return { gp: 3.5, grade: 'A-' };
+        if (total >= 50) return { gp: 3, grade: 'B' };
+        if (total >= 40) return { gp: 2, grade: 'C' };
+        if (total >= 33) return { gp: 1, grade: 'D' };
+        return { gp: 0, grade: 'F' };
+      }
+      function overallGrade(gpa) {
+        if (gpa >= 5) return 'A+';
+        if (gpa >= 4) return 'A';
+        if (gpa >= 3.5) return 'A-';
+        if (gpa >= 3) return 'B';
+        if (gpa >= 2) return 'C';
+        if (gpa >= 1) return 'D';
+        return 'F';
+      }
+      function summarize(record) {
+        const graded = record.subjects.map((s) => ({ row: s, ...subjectGrade(s[6]) }));
+        const failed = graded.some((g) => g.grade === 'F');
+        const total = graded.reduce((sum, g) => sum + g.row[6], 0);
+        const gpa = failed ? 0 : graded.reduce((sum, g) => sum + g.gp, 0) / graded.length;
+        return { graded, failed, total, gpa, grade: overallGrade(gpa) };
+      }
+
+      function showStatus(message, field) {
         statusMessage.textContent = message;
         statusMessage.classList.add('show');
+        groupInput.removeAttribute('aria-invalid');
+        rollInput.removeAttribute('aria-invalid');
+        if (field) {
+          field.setAttribute('aria-invalid', 'true');
+          field.focus();
+        }
       }
       function clearStatus() {
         statusMessage.textContent = '';
         statusMessage.classList.remove('show');
+        groupInput.removeAttribute('aria-invalid');
+        rollInput.removeAttribute('aria-invalid');
+      }
+      function resetResult() {
+        resultWrap.classList.remove('show');
+        emptyState.classList.remove('hidden');
       }
       function appendInfoLine(key, value) {
         const keyCell = document.createElement('div');
@@ -505,87 +581,112 @@
         keyCell.textContent = key;
         const separator = document.createElement('div');
         separator.textContent = ':';
+        separator.setAttribute('aria-hidden', 'true');
         const valueCell = document.createElement('div');
         valueCell.textContent = value;
         studentInfo.append(keyCell, separator, valueCell);
       }
-      function renderRecord(roll, record) {
+      function renderRecord(roll, record, group) {
+        const s = summarize(record);
+
         studentInfo.replaceChildren();
         [
           ['Name of Student', record.name],
           ['Roll No.', roll],
+          ['Group', group],
           ['Examination', 'Pre-Test 2026'],
-          ['Total Marks', record.total],
-          ['GPA', record.gpa],
-          ['Grade', record.grade],
+          ['Total Marks', s.total.toFixed(2)],
+          ['GPA', s.gpa.toFixed(2)],
+          ['Grade', s.grade],
           ['Position', 'Not ranked'],
-          ['Comment', record.comment]
+          ['Comment', s.failed ? 'Failed' : 'Passed']
         ].forEach(([key, value]) => appendInfoLine(key, value));
 
         marksBody.replaceChildren();
-        record.subjects.forEach((subject) => {
+        s.graded.forEach((g) => {
           const row = document.createElement('tr');
-          subject.forEach((value) => {
+          const cells = [...g.row.slice(0, 6), g.row[6].toFixed(2), String(g.gp), g.grade];
+          cells.forEach((value) => {
             const cell = document.createElement('td');
             cell.textContent = value;
+            if (g.grade === 'F') cell.classList.add('fail');
             row.appendChild(cell);
           });
           marksBody.appendChild(row);
         });
+
+        $('resultTag').textContent = 'PRE-TEST 2026 · ' + group.toUpperCase();
+        $('printDate').textContent = new Date().toLocaleDateString('en-GB'); // dd/mm/yyyy
       }
 
-      pretestButton.addEventListener('click', () => {
+      function showSearch() {
         homePanel.classList.add('hidden');
         searchPanel.classList.remove('hidden');
-        resultWrap.classList.remove('show');
-        emptyState.classList.remove('hidden');
+        resetResult();
         clearStatus();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo(0, 0);
         groupInput.focus();
-      });
+      }
+      function showHome() {
+        searchPanel.classList.add('hidden');
+        resultWrap.classList.remove('show');
+        homePanel.classList.remove('hidden');
+        clearStatus();
+        window.scrollTo(0, 0);
+        $('pretestButton').focus();
+      }
 
-      resultForm.addEventListener('submit', (event) => {
+      $('pretestButton').addEventListener('click', showSearch);
+      $('homeButton').addEventListener('click', showHome);
+
+      // Keep the roll field to digits only (handles paste too).
+      rollInput.addEventListener('input', () => {
+        const cleaned = rollInput.value.replace(/\D/g, '');
+        if (cleaned !== rollInput.value) rollInput.value = cleaned;
+        clearStatus();
+      });
+      groupInput.addEventListener('change', clearStatus);
+
+      $('resultForm').addEventListener('submit', (event) => {
         event.preventDefault();
         clearStatus();
-        resultWrap.classList.remove('show');
-        emptyState.classList.remove('hidden');
+        resetResult();
         const selectedGroup = groupInput.value;
         const enteredRoll = rollInput.value.trim();
 
         if (!selectedGroup) {
-          showStatus('Please select a group/class.');
-          groupInput.focus();
-          return;
-        }
-        if (selectedGroup !== permittedGroup) {
-          showStatus('No result is available for this group. Select Science-2526.');
+          showStatus('Please select a group/class.', groupInput);
           return;
         }
         if (!enteredRoll) {
-          showStatus('Please enter a roll number.');
-          rollInput.focus();
+          showStatus('Please enter a roll number.', rollInput);
+          return;
+        }
+        if (selectedGroup !== PERMITTED_GROUP) {
+          showStatus('No result is available for this group in the demo. Select ' + PERMITTED_GROUP + '.', groupInput);
           return;
         }
         const record = records[enteredRoll];
         if (!record) {
-          showStatus('No result found for that roll number.');
+          showStatus('No result found for that roll number.', rollInput);
           return;
         }
 
-        renderRecord(enteredRoll, record);
+        renderRecord(enteredRoll, record, selectedGroup);
         emptyState.classList.add('hidden');
         resultWrap.classList.add('show');
-        resultWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        resultWrap.scrollIntoView({ block: 'start' });
+        transcriptTitle.focus({ preventScroll: true });
       });
 
-      backButton.addEventListener('click', () => {
-        resultWrap.classList.remove('show');
-        emptyState.classList.remove('hidden');
+      $('backButton').addEventListener('click', () => {
+        resetResult();
         clearStatus();
-        searchPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        searchPanel.scrollIntoView({ block: 'start' });
+        rollInput.focus({ preventScroll: true });
+        rollInput.select();
       });
-      groupInput.addEventListener('change', clearStatus);
-      rollInput.addEventListener('input', clearStatus);
+      $('printButton').addEventListener('click', () => window.print());
     })();
   </script>
 </body>
