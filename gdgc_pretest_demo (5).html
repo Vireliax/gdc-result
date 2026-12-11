@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GDGC Result Portal</title>
+  <style>
+    :root {
+      --navy: #24468d;
+      --navy-dark: #19366f;
+      --ink: #202124;
+      --muted: #5f6368;
+      --line: #dadce0;
+      --paper: #fff;
+      --page: #f1f3f4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--page);
+    }
+    .site-header {
+      position: relative;
+      padding: 0 22px;
+      color: var(--navy);
+      background: #fff;
+      border-bottom: 4px solid #b89b53;
+      box-shadow: 0 2px 10px rgba(29, 48, 79, .08);
+    }
+    .site-header::before {
+      content: "";
+      display: block;
+      height: 7px;
+      margin: 0 -22px;
+      background: var(--navy);
+    }
+    .brand-row {
+      width: min(1200px, 100%);
+      min-height: 158px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 24px 0 27px;
+      text-align: left;
+    }
+    .brand-symbol {
+      width: 88px;
+      height: 88px;
+      flex: 0 0 88px;
+      display: grid;
+      place-items: center;
+      border: 2px solid #d4c18c;
+      border-radius: 50%;
+      color: var(--navy);
+      background: linear-gradient(145deg, #fff, #f2f5fa);
+      box-shadow: inset 0 0 0 5px #fff, 0 2px 7px rgba(25, 54, 111, .1);
+    }
+    .brand-symbol svg { width: 47px; height: 47px; }
+    .brand-copy { min-width: 0; }
+    .brand-title-bn {
+      margin: 0 0 3px;
+      color: #19366f;
+      font-size: clamp(19px, 2.2vw, 26px);
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    .brand-title-en {
+      margin: 0;
+      color: #19366f;
+      font-size: clamp(19px, 2.1vw, 27px);
+      line-height: 1.3;
+      font-weight: 700;
+      letter-spacing: .05px;
+    }
+    .brand-motto {
+      margin: 7px 0 0;
+      color: #65728a;
+      font-size: 13px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .brand-meta {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .portal-chip {
+      display: inline-block;
+      padding: 5px 10px;
+      color: white;
+      background: var(--navy);
+      border-radius: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+    .local-test-chip {
+      display: inline-block;
+      padding: 4px 8px;
+      border: 1px solid #b8c3d6;
+      border-radius: 2px;
+      color: #596579;
+      background: #f6f8fb;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .09em;
+    }
+    main {
+      width: min(1280px, calc(100% - 32px));
+      margin: 30px auto 42px;
+    }
+    .panel {
+      background: var(--paper);
+      border: 1px solid #e1e3e8;
+      border-radius: 3px;
+      box-shadow: 0 2px 9px rgba(60, 64, 67, .13);
+    }
+    .home-panel {
+      padding: 30px 36px 28px;
+      border-top: 4px solid var(--navy);
+    }
+    .home-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 0 0 23px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e3e8f0;
+    }
+    .home-heading h2 {
+      margin: 0;
+      color: #19366f;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .home-heading span {
+      color: #778196;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      white-space: nowrap;
+    }
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 17px;
+    }
+    .exam-card {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border: 1px solid #d9e0ec;
+      border-radius: 2px;
+      background: #fff;
+    }
+    button {
+      border: 0;
+      border-radius: 2px;
+      padding: 13px 18px;
+      background: var(--navy);
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background .15s ease, transform .15s ease;
+    }
+    button:hover { background: var(--navy-dark); }
+    button:active { transform: translateY(1px); }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid #95b8ff;
+      outline-offset: 2px;
+    }
+    .exam-card .go { width: 100%; min-height: 58px; font-weight: 600; }
+    .exam-card .inactive {
+      background: #315694;
+      cursor: not-allowed;
+      opacity: .78;
+    }
+    .exam-card .inactive:hover { background: #315694; }
+    .home-intro {
+      max-width: 760px;
+      margin: 0 0 22px;
+      color: #5f6368;
+      font-size: 15px;
+      line-height: 1.55;
+      text-align: left;
+    }
+    .contact-line {
+      margin: 26px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid #e5e7eb;
+      color: #4f5662;
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.7;
+    }
+    .search-panel {
+      margin-top: 0;
+      padding: 24px;
+      border: 2px solid var(--navy);
+      border-radius: 0;
+      background: #fff;
+      box-shadow: 0 5px 20px rgba(20, 30, 50, .12);
+    }
+    .search-panel h2 {
+      margin: 4px 0 26px;
+      text-align: center;
+      color: var(--navy);
+      font-size: 25px;
+    }
+    .field { margin-bottom: 19px; }
+    label { display: block; margin-bottom: 8px; font-weight: 700; font-size: 16px; }
+    select, input {
+      display: block;
+      width: 100%;
+      min-height: 54px;
+      padding: 11px 14px;
+      border: 1px solid #c9cdd4;
+      border-radius: 0;
+      background: white;
+      color: #222;
+      font: inherit;
+      font-size: 18px;
+    }
+    .search-button { width: 100%; min-height: 60px; font-size: 20px; }
+    .status {
+      display: none;
+      margin-top: 15px;
+      padding: 12px 14px;
+      border: 1px solid #e2b68f;
+      background: #fff3e8;
+      color: #8b3d16;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+    .status.show { display: block; }
+    .empty-state { margin: 82px 0 50px; text-align: center; color: #262626; font-size: 16px; }
+    .result-wrap { display: none; margin-top: 24px; }
+    .result-wrap.show { display: block; }
+    .result-topline {
+      padding: 12px 16px;
+      border: 1px solid #d5dceb;
+      border-bottom: 0;
+      background: #edf2fc;
+      color: var(--navy-dark);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .transcript {
+      position: relative;
+      overflow: hidden;
+      padding: 32px clamp(18px, 5vw, 54px) 28px;
+      border: 1px solid #d5dceb;
+      background: white;
+    }
+    .transcript::after {
+      content: "SAMPLE TEST DATA";
+      position: absolute;
+      z-index: 0;
+      top: 46%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-24deg);
+      color: rgba(36, 70, 141, .075);
+      font-size: clamp(34px, 6vw, 76px);
+      font-weight: 800;
+      letter-spacing: .12em;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .transcript > * { position: relative; z-index: 1; }
+    .transcript-heading { text-align: center; margin-bottom: 28px; }
+    .transcript-heading h2 { margin: 0 0 8px; font-size: 18px; }
+    .transcript-heading p { margin: 3px 0; font-size: 13px; }
+    .doc-label {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 4px 10px;
+      border: 1px solid #7b8492;
+      color: #515967;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+    .student-info {
+      display: grid;
+      grid-template-columns: minmax(130px, 205px) 12px 1fr;
+      gap: 9px 6px;
+      max-width: 720px;
+      margin: 0 auto 28px;
+      font-size: 13px;
+    }
+    .student-info .key { font-weight: 700; }
+    .marks-table-wrap { overflow-x: auto; }
+    table { width: 100%; min-width: 650px; border-collapse: collapse; font-size: 12px; background: #fff; }
+    th, td { border: 1px solid #262626; padding: 10px 7px; text-align: center; white-space: nowrap; }
+    th { background: #e9e9e9; font-weight: 700; }
+    td:first-child, th:first-child { text-align: left; padding-left: 12px; }
+    .transcript-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+      padding-top: 14px;
+      border-top: 1px solid #b8b8b8;
+      color: #4f5662;
+      font-size: 11px;
+    }
+    .back-button { margin-top: 16px; background: #596579; }
+    .hidden { display: none !important; }
+    footer { padding: 0 16px 30px; text-align: center; color: #7b8492; font-size: 12px; }
+    @media (max-width: 760px) {
+      .exam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .home-panel { padding: 24px 18px; }
+      .search-panel { padding: 17px; }
+      .empty-state { margin: 58px 0 34px; }
+    }
+    @media (max-width: 520px) {
+      .exam-grid { grid-template-columns: 1fr; }
+      .brand-row { min-height: 0; gap: 13px; padding: 21px 0 23px; }
+      .brand-symbol { width: 67px; height: 67px; flex-basis: 67px; }
+      .brand-symbol svg { width: 37px; height: 37px; }
+      .brand-motto { font-size: 10px; letter-spacing: .04em; }
+      .home-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
+      .home-intro { margin-bottom: 20px; }
+      .student-info { grid-template-columns: minmax(110px, 135px) 10px 1fr; font-size: 12px; }
+      .transcript { padding: 25px 14px; }
+    }
+    @media print {
+      body { background: white; }
+      .site-header, #homePanel, #searchPanel, .result-topline, .back-button, footer { display: none !important; }
+      main { width: 100%; margin: 0; }
+      .result-wrap { display: block !important; margin: 0; }
+      .transcript { border: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-row">
+      <div class="brand-symbol" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 18.5C17.6 16.4 25.3 18.2 32 23.2C38.7 18.2 46.4 16.4 55 18.5V46C46.5 43.8 38.8 45.5 32 50.5C25.2 45.5 17.5 43.8 9 46V18.5Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M32 23.5V50M16 26.5C21 26 25.1 27.3 28 29.4M48 26.5C43 26 38.9 27.3 36 29.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M23 11.5H41M27 7.5H37" stroke="#b89b53" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <p class="brand-title-bn" lang="bn">গুরুদয়াল সরকারি কলেজ, কিশোরগঞ্জ</p>
+        <h1 class="brand-title-en">Gurudayal Government College, Kishoreganj</h1>
+        <p class="brand-motto">Excellence in Education Since 1943</p>
+        <div class="brand-meta">
+          <span class="portal-chip">RESULT PORTAL</span>
+          <span class="local-test-chip">LOCAL TEST BUILD</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel home-panel" id="homePanel">
+      <div class="home-heading">
+        <h2>Examination Results</h2>
+        <span>ACADEMIC INFORMATION</span>
+      </div>
+      <p class="home-intro">Select an examination below to view available results.</p>
+      <div class="exam-grid">
+        <article class="exam-card"><button class="go inactive" type="button" disabled aria-disabled="true" tabindex="-1">Half-Yearly Exam</button></article>
+        <article class="exam-card"><button class="go inactive" type="button" disabled aria-disabled="true" tabindex="-1">Yearly Exam</button></article>
+        <article class="exam-card"><button class="go" id="pretestButton" type="button">Pre-Test Exam</button></article>
+        <article class="exam-card"><button class="go inactive" type="button" disabled aria-disabled="true" tabindex="-1">Test</button></article>
+        <article class="exam-card"><button class="go inactive" type="button" disabled aria-disabled="true" tabindex="-1">Degree 1st Year Exam</button></article>
+        <article class="exam-card"><button class="go inactive" type="button" disabled aria-disabled="true" tabindex="-1">Degree 2nd Year Exam</button></article>
+        <article class="exam-card"><button class="go inactive" type="button" disabled aria-disabled="true" tabindex="-1">Degree 3rd Year Exam</button></article>
+      </div>
+      <p class="contact-line">Contact: Mob-01309110496 · Email-gdgckishoreganj@gmail.com</p>
+    </section>
+
+    <section class="panel search-panel hidden" id="searchPanel" aria-labelledby="searchTitle">
+      <h2 id="searchTitle">Gurudayal Government College, Kishoreganj</h2>
+      <form id="resultForm" novalidate>
+        <div class="field">
+          <label for="group">Select Group/Class</label>
+          <select id="group" name="group">
+            <option value="">Select Group</option>
+            <option value="Science-2526">Science-2526</option>
+            <option value="Humanities-2526">Humanities-2526</option>
+            <option value="Business Studies-2526">Business Studies-2526</option>
+            <option value="Science-2425">Science-2425</option>
+            <option value="Humanities-2425">Humanities-2425</option>
+            <option value="Business Studies-2425">Business Studies-2425</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="roll">Enter Roll Number</label>
+          <input id="roll" name="roll" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter Roll Number" maxlength="20">
+        </div>
+        <button class="search-button" type="submit">SEARCH RESULT</button>
+        <div class="status" id="statusMessage" role="status" aria-live="polite"></div>
+      </form>
+      <p class="empty-state" id="emptyState">Enter Group and Roll Number to View Result</p>
+    </section>
+
+    <section class="result-wrap" id="resultWrap" aria-live="polite">
+      <div class="result-topline">
+        <span>PRE-TEST 2026 · SCIENCE-2526</span>
+        <span>TEST RECORD</span>
+      </div>
+      <article class="transcript">
+        <div class="transcript-heading">
+          <h2>GURUDAYAL GOVERNMENT COLLEGE, KISHOREGANJ</h2>
+          <p>BANGLADESH</p>
+          <div class="doc-label">TEST DATA</div>
+        </div>
+
+        <div class="student-info" id="studentInfo"></div>
+
+        <div class="marks-table-wrap">
+          <table aria-label="Subject marks">
+            <thead>
+              <tr>
+                <th>Subject</th><th>CT</th><th>Attendance</th><th>MCQ</th><th>CQ</th><th>Practical</th><th>Total</th><th>GP</th><th>Grade</th>
+              </tr>
+            </thead>
+            <tbody id="marksBody"></tbody>
+          </table>
+        </div>
+        <div class="transcript-foot">
+          <span>Date of Printing: 12/11/2026</span>
+          <span>TEST DATA</span>
+        </div>
+      </article>
+      <button class="back-button" id="backButton" type="button">BACK TO SEARCH</button>
+    </section>
+  </main>
+  <footer>Gurudayal Government College, Kishoreganj</footer>
+
+  <script>
+    (() => {
+      const homePanel = document.getElementById('homePanel');
+      const searchPanel = document.getElementById('searchPanel');
+      const resultWrap = document.getElementById('resultWrap');
+      const pretestButton = document.getElementById('pretestButton');
+      const resultForm = document.getElementById('resultForm');
+      const groupInput = document.getElementById('group');
+      const rollInput = document.getElementById('roll');
+      const statusMessage = document.getElementById('statusMessage');
+      const emptyState = document.getElementById('emptyState');
+      const backButton = document.getElementById('backButton');
+      const studentInfo = document.getElementById('studentInfo');
+      const marksBody = document.getElementById('marksBody');
+
+      // Synthetic records used only by this local interface test.
+      const records = {
+        '1202526010355': {
+          name: 'NAHIAN BIN ZIA',
+          total: '342.75', gpa: '2.92', grade: 'C', comment: 'Passed',
+          subjects: [
+            ['Bangla', '19', '0', '13', '51', '-', '64.90', '3.5', 'A-'],
+            ['English', '16', '0.25', '-', '68', '-', '64.25', '3.5', 'A-'],
+            ['Physics', '5.5', '0.42', '11', '18', '19', '40.92', '2', 'C'],
+            ['Chemistry', '9', '2.00', '15', '26', '22', '56.00', '3', 'B'],
+            ['Higher Math', '16', '0.50', '16', '34', '20', '67.50', '3.5', 'A-'],
+            ['Biology', '7', '0.18', '16', '19', '23', '49.18', '2', 'C']
+          ]
+        },
+        '1202526010354': {
+          name: 'RAIYAN ANABIL RAHMAN',
+          total: '330.49', gpa: '2.67', grade: 'C', comment: 'Passed',
+          subjects: [
+            ['Bangla', '18', '0', '12', '49', '-', '63.80', '3', 'B'],
+            ['English', '15', '0.24', '-', '65', '-', '61.24', '3', 'B'],
+            ['Physics', '5.5', '0.40', '11', '18', '19', '40.90', '2', 'C'],
+            ['Chemistry', '8', '1.90', '14', '24', '20', '52.90', '2.5', 'C'],
+            ['Higher Math', '15', '0.48', '15', '32', '19', '65.48', '3.5', 'A-'],
+            ['Biology', '7', '0.17', '15', '18', '22', '46.17', '2', 'C']
+          ]
+        }
+      };
+      const permittedGroup = 'Science-2526';
+
+      function showStatus(message) {
+        statusMessage.textContent = message;
+        statusMessage.classList.add('show');
+      }
+      function clearStatus() {
+        statusMessage.textContent = '';
+        statusMessage.classList.remove('show');
+      }
+      function appendInfoLine(key, value) {
+        const keyCell = document.createElement('div');
+        keyCell.className = 'key';
+        keyCell.textContent = key;
+        const separator = document.createElement('div');
+        separator.textContent = ':';
+        const valueCell = document.createElement('div');
+        valueCell.textContent = value;
+        studentInfo.append(keyCell, separator, valueCell);
+      }
+      function renderRecord(roll, record) {
+        studentInfo.replaceChildren();
+        [
+          ['Name of Student', record.name],
+          ['Roll No.', roll],
+          ['Examination', 'Pre-Test 2026'],
+          ['Total Marks', record.total],
+          ['GPA', record.gpa],
+          ['Grade', record.grade],
+          ['Position', 'Not ranked'],
+          ['Comment', record.comment]
+        ].forEach(([key, value]) => appendInfoLine(key, value));
+
+        marksBody.replaceChildren();
+        record.subjects.forEach((subject) => {
+          const row = document.createElement('tr');
+          subject.forEach((value) => {
+            const cell = document.createElement('td');
+            cell.textContent = value;
+            row.appendChild(cell);
+          });
+          marksBody.appendChild(row);
+        });
+      }
+
+      pretestButton.addEventListener('click', () => {
+        homePanel.classList.add('hidden');
+        searchPanel.classList.remove('hidden');
+        resultWrap.classList.remove('show');
+        emptyState.classList.remove('hidden');
+        clearStatus();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        groupInput.focus();
+      });
+
+      resultForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        clearStatus();
+        resultWrap.classList.remove('show');
+        emptyState.classList.remove('hidden');
+        const selectedGroup = groupInput.value;
+        const enteredRoll = rollInput.value.trim();
+
+        if (!selectedGroup) {
+          showStatus('Please select a group/class.');
+          groupInput.focus();
+          return;
+        }
+        if (selectedGroup !== permittedGroup) {
+          showStatus('No result is available for this group. Select Science-2526.');
+          return;
+        }
+        if (!enteredRoll) {
+          showStatus('Please enter a roll number.');
+          rollInput.focus();
+          return;
+        }
+        const record = records[enteredRoll];
+        if (!record) {
+          showStatus('No result found for that roll number.');
+          return;
+        }
+
+        renderRecord(enteredRoll, record);
+        emptyState.classList.add('hidden');
+        resultWrap.classList.add('show');
+        resultWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      backButton.addEventListener('click', () => {
+        resultWrap.classList.remove('show');
+        emptyState.classList.remove('hidden');
+        clearStatus();
+        searchPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      groupInput.addEventListener('change', clearStatus);
+      rollInput.addEventListener('input', clearStatus);
+    })();
+  </script>
+</body>
+</html>
