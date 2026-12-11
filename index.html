@@ -555,6 +555,18 @@
             ['Higher Math', '15', '0.48', '15', '32', '19', 65.48],
             ['Biology', '7', '0.17', '15', '18', '22', 46.17]
           ]
+        },
+        '1202526010304': {
+          name: 'TAJRIAN HOSSAIN',
+          position: '20',
+          subjects: [
+            ['Bangla', '18', '0.50', '14', '44', '-', 76.50],
+            ['English', '15', '0.25', '-', '57', '-', 72.25],
+            ['Physics', '13', '0.50', '14', '28', '22', 77.50],
+            ['Chemistry', '14', '1.50', '15', '29', '22', 81.50],
+            ['Higher Math', '16', '0.75', '14', '30', '20', 80.75],
+            ['Biology', '12', '0.25', '13', '25', '22', 72.25]
+          ]
         }
       };
       const PERMITTED_GROUP = 'Science-2526';
@@ -629,7 +641,7 @@
           ['Total Marks', s.total.toFixed(2)],
           ['GPA', s.gpa.toFixed(2)],
           ['Grade', s.grade],
-          ['Position', 'Not ranked'],
+          ['Position', record.position || 'Not ranked'],
           ['Comment', s.failed ? 'Failed' : 'Passed']
         ].forEach(([key, value]) => appendInfoLine(key, value));
 
